@@ -3,6 +3,7 @@ package com.example.taco_cloud.controller;
 import com.example.taco_cloud.domain.Ingredient;
 import com.example.taco_cloud.domain.Taco;
 import com.example.taco_cloud.domain.TacoOrder;
+import com.example.taco_cloud.domain.TacoUDT;
 import com.example.taco_cloud.repository.IngredientRepository;
 import jakarta.validation.Valid;
 import java.util.Arrays;
@@ -64,7 +65,7 @@ public class DesignTacoController {
         if (errors.hasErrors()) {
             return "design";
         }
-        tacoOrder.addTaco(taco);
+        tacoOrder.addTaco(new TacoUDT(taco.getName(),taco.getIngredients()));
         log.info("Processing taco: {}", taco);
 
         return "redirect:/orders/current";

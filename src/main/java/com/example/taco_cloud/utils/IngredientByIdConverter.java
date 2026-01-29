@@ -1,41 +1,17 @@
 package com.example.taco_cloud.utils;
 
 import com.example.taco_cloud.domain.Ingredient;
+import com.example.taco_cloud.domain.IngredientUDT;
 import com.example.taco_cloud.repository.IngredientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Optional;
+
 
 @Component
-public class IngredientByIdConverter implements Converter<String, Ingredient> {
-
-//    private Map<String, Ingredient> ingredientMap = new HashMap<>();
-//
-//    public IngredientByIdConverter() {
-//        ingredientMap.put("FLTO",
-//                new Ingredient("FLTO", "Flour Tortilla", Ingredient.Type.WRAP));
-//        ingredientMap.put("COTO",
-//                new Ingredient("COTO", "Corn Tortilla", Ingredient.Type.WRAP));
-//        ingredientMap.put("GRBF",
-//                new Ingredient("GRBF", "Ground Beef", Ingredient.Type.PROTEIN));
-//        ingredientMap.put("CARN",
-//                new Ingredient("CARN", "Carnitas", Ingredient.Type.PROTEIN));
-//        ingredientMap.put("TMTO",
-//                new Ingredient("TMTO", "Diced Tomatoes", Ingredient.Type.VEGGIES));
-//        ingredientMap.put("LETC",
-//                new Ingredient("LETC", "Lettuce", Ingredient.Type.VEGGIES));
-//        ingredientMap.put("CHED",
-//                new Ingredient("CHED", "Cheddar", Ingredient.Type.CHEESE));
-//        ingredientMap.put("JACK",
-//                new Ingredient("JACK", "Monterrey Jack", Ingredient.Type.CHEESE));
-//        ingredientMap.put("SLSA",
-//                new Ingredient("SLSA", "Salsa", Ingredient.Type.SAUCE));
-//        ingredientMap.put("SRCR",
-//                new Ingredient("SRCR", "Sour Cream", Ingredient.Type.SAUCE));
-//    }
+public class IngredientByIdConverter implements Converter<String, IngredientUDT> {
 
     private IngredientRepository ingredientRepository;
 
@@ -45,8 +21,12 @@ public class IngredientByIdConverter implements Converter<String, Ingredient> {
     }
 
     @Override
-    public Ingredient convert(String id) {
-        return ingredientRepository.findById(id).orElse(null);
-    }
+    public IngredientUDT convert(String id) {
+        Optional<Ingredient> ingredient = ingredientRepository.findById(id);
+        if (ingredient.isEmpty()) {
+            return null;
+        }
 
+        return ingredient.map(i -> new IngredientUDT(i.getName(), i.getType())).get();
+    }
 }
